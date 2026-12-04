@@ -24,6 +24,22 @@ jobs:
       - name: Check out code
         uses: actions/checkout@v5
 
+      - name: Privacy check (docs/PRIVACY.md)
+        run: bash scripts/privacy-check.sh
+
+      - name: Privacy check self-test (must catch the bad example)
+        run: |
+          if bash scripts/privacy-check.sh scripts/privacy-check-fixtures/bad; then
+            echo "privacy-check.sh did NOT catch the bad example. The checker is broken."
+            exit 1
+          fi
+          echo "Good: the checker caught the bad example."
+
+      - name: Validate privacy manifest
+        run: |
+          plutil -lint PhotoScope/App/PrivacyInfo.xcprivacy
+          test "$(plutil -extract NSPrivacyTracking raw PhotoScope/App/PrivacyInfo.xcprivacy)" = "false"
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
@@ -56,6 +72,8 @@ jobs:
         run: |
           mkdir Payload
           cp -R build/Build/Products/Release-iphoneos/PhotoScope.app Payload/
+          test -f Payload/PhotoScope.app/PhotoScope || { echo "App executable missing"; exit 1; }
+          test -f Payload/PhotoScope.app/PrivacyInfo.xcprivacy || { echo "Privacy manifest not bundled"; exit 1; }
           zip -qry PhotoScope.ipa Payload
           ls -lh PhotoScope.ipa
 
