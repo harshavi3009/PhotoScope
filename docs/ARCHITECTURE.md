@@ -24,14 +24,15 @@
 
 ## Folder layout
 ```
-project.yml
+project.yml       App settings incl. Info.plist keys (INFOPLIST_KEY_...); no separate Info.plist
 PhotoScope/
-  App/            PhotoScopeApp.swift, PrivacyInfo.xcprivacy, Info.plist
+  App/            PhotoScopeApp.swift, PrivacyInfo.xcprivacy
   Models/         LibraryItem.swift
   Services/       LibraryAccessService, ResourceMeasurementService, ScanCoordinator
   Storage/        ScanCache.swift
   Features/       Overview/, Largest/, Filters/, Detail/, Settings/
+                  Spike/ (Stage 0 test screen, deleted in Stage 1)
 PhotoScopeTests/
-scripts/privacy-check.sh
+scripts/privacy-check.sh  (+ privacy-check-fixtures/: bad example the checker must catch)
 .github/workflows/ci.yml
 ```
