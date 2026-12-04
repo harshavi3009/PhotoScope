@@ -28,6 +28,15 @@ _Draft: verify and fix these steps during Stage 0._
 ## Every 7 days (or after a new build)
 Repeat "Install a build". **Don't delete the app first.** Installing over it keeps the scan data.
 
+## Stage 0 checks on the iPhone
+Do these in order and tick each task in `ROADMAP.md` when it passes.
+1. **First install:** follow "Install a build". The app opens on the PhotoScope test screen.
+2. **Photos access:** tap **Allow Photos access**. Try "Allow Full Access". "Items in library" shows a number.
+3. **A vs B:** tap **Measure 20 newest items**. Write down: Total time A, Total time B, "A and B agree", and any errors. These go into `DECISIONS.md` #9. Don't screenshot your own photos for the repo.
+4. **Airplane Mode:** turn on Airplane Mode, measure again. Items only in iCloud must show "Not on device" (not "Failed"). If they show "Failed", write down the error code.
+5. **No network:** Settings → Privacy & Security → **App Privacy Report** (turn it on if needed), use the app, then check that PhotoScope shows no network activity.
+6. **Re-sign:** after a new build (or a week), re-install with Sideloadly **without deleting the app**. "Saved from last test" must still show the same numbers.
+
 ## If something breaks
 | Problem | Fix |
 |---|---|

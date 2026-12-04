@@ -4,7 +4,7 @@ import SwiftUI
 struct PhotoScopeApp: App {
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            SpikeView() // Stage 0 test screen
         }
     }
 }
