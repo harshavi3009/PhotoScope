@@ -5,7 +5,7 @@ Fill in the Owner once you decide. One person can hold more than one role.
 ## 1. Build & Install [BUILD]
 **Owner:** _unassigned_
 Owns `project.yml`, GitHub Actions, the unsigned `.ipa`, and installing it with Sideloadly (`INSTALL.md`). Should be whoever has the test iPhone, because it needs a **re-sign every 7 days**.
-**Starter prompt for Claude:**
+**Starter prompt:**
 > Read CLAUDE.md and docs/. I'm the Build & Install role. Help me with the next [BUILD] task in ROADMAP.md, step by step.
 
 ## 2. Photos & Scan Engine [ENGINE]

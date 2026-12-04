@@ -4,8 +4,8 @@ Tags: [BUILD] Build & Install · [ENGINE] Photos & Scan Engine · [UI] App UI ·
 Tick tasks as they're done. Don't start a stage until the previous stage's exit check passes.
 
 ## Stage 0: Feasibility (riskiest first)
-- [ ] [BUILD] Create the GitHub repo + `project.yml` + an empty SwiftUI app
-- [ ] [BUILD] CI: build an **unsigned** `.ipa` on a macOS runner (`CODE_SIGNING_ALLOWED=NO`) and upload it as a downloadable artifact
+- [x] [BUILD] Create the GitHub repo + `project.yml` + an empty SwiftUI app
+- [x] [BUILD] CI: build an **unsigned** `.ipa` on a macOS runner (`CODE_SIGNING_ALLOWED=NO`) and upload it as a downloadable artifact
 - [ ] [BUILD] Create the separate signing Apple ID. Install iTunes + iCloud (from apple.com) and Sideloadly on Windows
 - [ ] [BUILD] First install on the iPhone with Sideloadly. Turn on Developer Mode and Trust. Fix any gaps in `docs/INSTALL.md`
 - [ ] [BUILD] Do one re-sign after a rebuild and confirm saved app data survives
