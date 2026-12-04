@@ -8,7 +8,7 @@ A private iPhone app that shows which photos and videos take up the most space, 
 A read-only, largest-first list of your Photos library with honest size labels ("measured", "not on device", "failed"). No deleting in v1.
 
 ## Start here
-1. Read `CLAUDE.md` (rules for anyone, human or Claude, working here).
+1. Read `CLAUDE.md` (rules for anyone working here).
 2. Read `docs/PRIVACY.md`. These rules are non-negotiable.
 3. Pick a role in `docs/ROLES.md`. Then take the next open task in `docs/ROADMAP.md`.
 
